@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logic Gate Simulator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    canvas {
+      margin: 20px auto;
+      display: block;
+      border: 1px solid black;
+    }
+  </style>
+</head>
+<body>
+<h1>Logic Gate Simulator</h1>
+<p>Click on the input switches to toggle them.</p>
+<canvas id="logicCanvas" width="800" height="400"></canvas>
+
+<script>
+const canvas = document.getElementById("logicCanvas");
+const ctx = canvas.getContext("2d");
+
+// Gate state variables
+let input1 = false; // State of input 1
+let input2 = false; // State of input 2
+
+// Function to draw the UI
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear the canvas
+
+  // Draw Input Switches
+  ctx.fillStyle = input1 ? "green" : "red"; // Light up green when active
+  ctx.fillRect(100, 150, 50, 50); // Input 1
+  ctx.fillStyle = input2 ? "green" : "red";
+  ctx.fillRect(100, 250, 50, 50); // Input 2
+
+  ctx.fillStyle = "black";
+  ctx.font = "16px Arial";
+  ctx.fillText("Input 1", 70, 180);
+  ctx.fillText("Input 2", 70, 280);
+
+  // Draw AND Gate
+  ctx.beginPath();
+  ctx.moveTo(200, 150);
+  ctx.lineTo(300, 150);
+  ctx.lineTo(300, 300);
+  ctx.lineTo(200, 300);
+  ctx.arc(200, 225, 75, 0.5 * Math.PI, 1.5 * Math.PI, false);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.fillText("AND Gate", 220, 145);
+
+  // Draw wires
+  ctx.beginPath();
+  ctx.moveTo(150, 175); // Input 1 to AND gate
+  ctx.lineTo(200, 175);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(150, 275); // Input 2 to AND gate
+  ctx.lineTo(200, 275);
+  ctx.stroke();
+
+  // Calculate output based on gate logic
+  const output = input1 && input2;
+
+  // Draw output wire and light
+  ctx.beginPath();
+  ctx.moveTo(300, 225);
+  ctx.lineTo(400, 225);
+  ctx.stroke();
+
+  ctx.fillStyle = output ? "green" : "gray"; // Light up if output is true
+  ctx.beginPath();
+  ctx.arc(450, 225, 25, 0, 2 * Math.PI);
+  ctx.fill();
+
+  ctx.fillStyle = "black";
+  ctx.fillText("Output", 430, 270);
+}
+
+// Add event listeners for clicks on inputs
+canvas.addEventListener("click", (event) => {
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  // Check if input 1 was clicked
+  if (x >= 100 && x <= 150 && y >= 150 && y <= 200) {
+    input1 = !input1; // Toggle input 1
+  }
+
+  // Check if input 2 was clicked
+  if (x >= 100 && x <= 150 && y >= 250 && y <= 300) {
+    input2 = !input2; // Toggle input 2
+  }
+
+  // Redraw the UI with updated states
+  draw();
+});
+
+// Initial draw
+draw();
+</script>
+</body>
+</html>
